@@ -8,5 +8,6 @@ export const env = {
   users: {
     standard: { username: process.env.STANDARD_USER ?? 'standard_user', password },
     lockedOut: { username: process.env.LOCKED_USER ?? 'locked_out_user', password },
+    problem: { username: process.env.PROBLEM_USER ?? 'problem_user', password },
   },
 };

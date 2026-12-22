@@ -4,6 +4,7 @@ export class InventoryPage {
   readonly url = /\/inventory\.html$/;
   readonly title: Locator;
   readonly itemPrices: Locator;
+  readonly itemImages: Locator;
   readonly cartBadge: Locator;
   private readonly sortSelect: Locator;
   private readonly items: Locator;
@@ -15,6 +16,7 @@ export class InventoryPage {
     this.cartBadge = page.getByTestId('shopping-cart-badge');
     this.sortSelect = page.getByTestId('product-sort-container');
     this.items = page.getByTestId('inventory-item');
+    this.itemImages = this.items.getByRole('img');
     this.itemNames = page.getByTestId('inventory-item-name');
     this.itemPrices = page.getByTestId('inventory-item-price');
     this.cartLink = page.getByTestId('shopping-cart-link');
@@ -31,6 +33,10 @@ export class InventoryPage {
 
   async getNames(): Promise<string[]> {
     return this.itemNames.allTextContents();
+  }
+
+  async getImageSources() {
+    return this.itemImages.evaluateAll((images) => images.map((img) => img.getAttribute('src')));
   }
 
   async addToCart(name: string) {
